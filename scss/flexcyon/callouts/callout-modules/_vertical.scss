@@ -1,4 +1,7 @@
 /*! obsi-snip-coll start: vertical-callout */
+
+/*! @description: Displays the callout title in a vertical manner. */
+
 $flexcyon-vert-exclusions: "[data-callout*='tui'], [data-callout*='plain'], [data-callout-metadata*='tui'], [data-callout-metadata*='plain']";
 $vert-sel: '.callout[data-callout*="vertical"], .callout[data-callout-metadata*="vertical"]';
 

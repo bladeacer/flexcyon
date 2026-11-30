@@ -25,6 +25,9 @@ body .workspace-split:not(.is-sidedock-collapsed) {
 }
 
 /*! obsi-snip-coll start: file-exts */
+
+/*! @description: Add file extensions to the file explorer. */
+
 body.flexcyon-file-exp-dimmed-file-exts-enabled
   .workspace-split:not(.is-sidedock-collapsed) {
   :not(.novel-word-count--active) .nav-files-container > div > div,
@@ -67,6 +70,9 @@ body.flexcyon-file-exp-dimmed-file-exts-enabled
 /*! obsi-snip-coll end */
 
 /*! obsi-snip-coll start: wrap-long-filenames */
+
+/*! @description: Wraps long filenames in the file explorer. */
+
 body.flexcyon-wrap-long-filenames {
   .tree-item-inner {
     overflow: visible;

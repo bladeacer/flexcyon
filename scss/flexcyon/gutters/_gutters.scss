@@ -262,6 +262,9 @@ body.flexcyon-highlight-active-line {
 }
 
 /*! obsi-snip-coll start: typewriter-mode */
+
+/*! @description: Dims all by the active line in the editor. */
+
 .typewriter-mode,
 body.flexcyon-typewriter-mode {
   #{$gutter-sel} {

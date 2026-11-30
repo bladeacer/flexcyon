@@ -65,14 +65,16 @@ Documentation (Chinese): https://flexcyon.github.io/docs-en/zh
     // so the naive `*/X` -> `*/\nX` rewrite corrupted every `@settings` block
     // that followed another comment.
     //
-    // The obsi-snip-coll snippet markers are kept loud in the scss sources so
-    // they survive compression, then stripped of `!` here — the snippet
-    // extractor expects the canonical `/* obsi-snip-coll ... */` form.
+    // The obsi-snip-coll snippet markers and their @description comments are
+    // kept loud in the scss sources so they survive compression, then stripped
+    // of `!` here — the extractor and the CSS Snippet Descriptions plugin
+    // expect the canonical `/* obsi-snip-coll ... */` and
+    // `/* @description: ... */` forms.
     parts.push(
       result.css
         .replace(/@charset "UTF-8";\n/g, '')
         .replace(/^\uFEFF/, '')
-        .replace(/\/\*! (obsi-snip-coll )/g, '/* $1')
+        .replace(/\/\*! (obsi-snip-coll |@description:)/g, '/* $1')
         .replace(/\*\/(?![\/*\n])/g, '*/\n'),
     );
   }

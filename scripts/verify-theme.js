@@ -74,11 +74,13 @@ for (const [name, { file, style }] of Object.entries(styles)) {
 
   if (style !== 'expanded') {
     const loudComments = [...css.matchAll(/\/\*[\s\S]*?\*\//g)].map((m) => m[0]);
-    // Only Style Settings metadata and obsi-snip-coll snippet markers are
-    // meant to survive compression; any other loud comment is a mistake that
-    // silently bloats theme.css.
+    // Only Style Settings metadata, obsi-snip-coll snippet markers and their
+    // @description comments are meant to survive compression; any other loud
+    // comment is a mistake that silently bloats theme.css.
     const unexpected = loudComments.filter(
-      (c) => !c.includes('@settings') && !c.includes('obsi-snip-coll'),
+      (c) => (!c.includes('@settings')
+        && !c.includes('obsi-snip-coll')
+        && !c.includes('@description')),
     );
     if (unexpected.length > 0) {
       fail(

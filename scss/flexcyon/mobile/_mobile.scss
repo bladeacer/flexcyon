@@ -1,4 +1,7 @@
 /*! obsi-snip-coll start: mobile-fixes */
+
+/*! @description: Revert 1.11 sidebar navigation UI to pre 1.11 style. Do remember to search and replace to remove the `.flexcyon-revert-nav-item-alignment` selector when using as a standalone snippet. */
+
 body.is-mobile.theme-dark {
   --settings-home-background: var(--color-base-10);
   --settings-background: var(--color-base-10);

@@ -1,4 +1,7 @@
 /*! obsi-snip-coll start: lists */
+
+/*! @description: Set the default ordered and unordered list marker styling in callouts. */
+
 @mixin callout-list($style-type) {
   div.callout[data-callout*="li-#{$style-type}"],
   div.callout[data-callout-metadata*="li-#{$style-type}"],

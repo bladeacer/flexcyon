@@ -1,4 +1,7 @@
 /*! obsi-snip-coll start: cursor-type */
+
+/*! @description: Configures default cursor type when it is not specified by the app. */
+
 body {
   --flexcyon-cursor-type: auto;
 
@@ -28,6 +31,8 @@ body .is-flashing {
 }
 
 /*! obsi-snip-coll start: smooth-cursor */
+
+/*! @description: Configures smooth cursor in built in vim mode. */
 
 body.flexcyon-enable-smooth-cursor {
   --flexcyon-cursor-duration: 42.5ms;

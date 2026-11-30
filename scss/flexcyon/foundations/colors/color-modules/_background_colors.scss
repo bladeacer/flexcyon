@@ -176,6 +176,9 @@ body {
 }
 
 /*! obsi-snip-coll start: grid-background */
+
+/*! @description: Sets a grid background in your callouts or as a cssclass. */
+
 @include apply-bg-pattern("grid") using ($color) {
   @include pattern-grid($color);
 }
@@ -183,6 +186,9 @@ body {
 /*! obsi-snip-coll end */
 
 /*! obsi-snip-coll start: dotted-background */
+
+/*! @description: Sets a dotted background in your callouts or as a cssclass. */
+
 @include apply-bg-pattern("dots") using ($color) {
   @include pattern-dots($color);
 }
@@ -190,6 +196,9 @@ body {
 /*! obsi-snip-coll end */
 
 /*! obsi-snip-coll start: rhombus-background */
+
+/*! @description: Sets a rhombus background in your callouts or as a cssclass. */
+
 @include apply-bg-pattern("rhombus") using ($color) {
   @include pattern-rhombus($color);
 

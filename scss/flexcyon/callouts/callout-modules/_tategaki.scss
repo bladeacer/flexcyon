@@ -1,5 +1,7 @@
 /*! obsi-snip-coll start: tategaki */
 
+/*! @description: Applies Vertical Right-to-Left (RTL) to your callout content. */
+
 $tategaki-sel: 'div.callout[data-callout*="tategaki"], div.callout[data-callout-metadata*="tategaki"]';
 
 @mixin tategaki-heading-helper($heading-no) {

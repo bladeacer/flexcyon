@@ -70,6 +70,9 @@ body.theme-dark {
 }
 
 /*! obsi-snip-coll start: extended-color */
+
+/*! @description: CSS variable definitions for the extended color palette. Used in extended color callouts snippet. */
+
 @mixin ext-col-wrapper($color-1, $color-2) {
   $color-1-wrapper: "#{$color-1}-#{$color-2}";
   $color-2-wrapper: "#{$color-2}-#{$color-1}";

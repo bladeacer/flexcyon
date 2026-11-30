@@ -1,6 +1,9 @@
 @use "./tategaki" as t;
 
 /*! obsi-snip-coll start: vertical-ltr */
+
+/*! @description: Applies Vertical Left-to-Right (LTR) to your callout content. */
+
 $vert-ltr-sel: 'div.callout[data-callout*="vert-ltr"], div.callout[data-callout-metadata*="vert-lr"]';
 
 @mixin vert-ltr-heading-helper($heading-no) {

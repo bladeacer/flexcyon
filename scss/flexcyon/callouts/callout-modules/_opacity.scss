@@ -1,4 +1,7 @@
 /*! obsi-snip-coll start: opacity-callout */
+
+/*! @description: Set the opacity of callout title, content or both in increments of 0.05. */
+
 @mixin opacity-wrapper($increment) {
   $i: 0;
 

@@ -97,6 +97,9 @@ body.flexcyon-rtz-mode {
 }
 
 /*! obsi-snip-coll start: number-tabs */
+
+/*! @description: Numbers tabs within the same tab group. Works with Stacked Tabs as well. */
+
 body.flexcyon-rtz-mode,
 body.flexcyon-number-tabs {
   counter-reset: numTab 0;

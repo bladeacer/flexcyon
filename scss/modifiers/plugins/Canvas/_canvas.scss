@@ -6,6 +6,9 @@ body {
 $canvas-sel: ".workspace-leaf.mod-active .workspace-leaf-content[data-type='canvas']";
 
 /*! obsi-snip-coll start: canvas-oklch-fix */
+
+/*! @description: Fixes hardcoded rgb declarations in app.css for Canvas. */
+
 body.theme-dark,
 body.theme-light {
   --canvas-color: var(--text-normal) !important;

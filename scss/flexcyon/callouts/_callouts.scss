@@ -22,6 +22,9 @@
 @use "callout-modules/image";
 
 /*! obsi-snip-coll start: tui-callout */
+
+/*! @description: Styles callouts to resemble TUI interfaces. */
+
 $flexcyon-tui-exclusions: "[data-callout*='vertical'], [data-callout*='plain'], [data-callout-metadata*='vertical'], [data-callout-metadata*='plain']";
 $flexcyon-plain-exclusions: "[data-callout*='vertical'], [data-callout*='tui'], [data-callout-metadata*='vertical'], [data-callout-metadata*='tui']";
 $tui-sel: '.callout[data-callout*="tui"], .callout[data-callout-metadata*="tui"], ';
@@ -128,6 +131,9 @@ $border-tui-sel: '[data-callout*="tui"], [data-callout-metadata*="tui"]';
 @include border-wrapper("orange");
 
 /*! obsi-snip-coll start: plain-callout */
+
+/*! @description: Style callouts with an accented title background. Suitable for use in research or academic related notes */
+
 $pln-sel: '.callout[data-callout*="pln"], .callout[data-callout-metadata*="pln"]';
 
 body.flexcyon-plain-callouts .callout,

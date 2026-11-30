@@ -3,6 +3,9 @@ body {
 }
 
 /*! obsi-snip-coll start: color */
+
+/*! @description: Specify the target colour for callout title, content or both. */
+
 @mixin callout-color($color-name, $color-var) {
   div.callout[data-callout*="all-#{$color-name}"],
   div.callout[data-callout-metadata*="all-#{$color-name}"],
@@ -45,6 +48,9 @@ body {
 /*! obsi-snip-coll end */
 
 /*! obsi-snip-coll start: extended-color-palette */
+
+/*! @description: Set the extended colour of choice to callout title, content or both. */
+
 @mixin callout-ext-color($color-1, $color-2) {
   $color-1-wrapper: "#{$color-1}-#{$color-2}";
   $color-2-wrapper: "#{$color-2}-#{$color-1}";

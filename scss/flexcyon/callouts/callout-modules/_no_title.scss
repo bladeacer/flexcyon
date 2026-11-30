@@ -2,6 +2,9 @@
 @use "vertical-ltr" as vltr;
 
 /*! obsi-snip-coll start: no-title */
+
+/*! @description: Removes the callout title. */
+
 #{t.$tategaki-sel},
 #{vltr.$vert-ltr-sel},
 div.callout[data-callout-metadata*="empty"],

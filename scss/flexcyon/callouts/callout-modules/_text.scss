@@ -1,4 +1,7 @@
 /*! obsi-snip-coll start: text-direction */
+
+/*! @description: Centre the callout title text, the callout content text or both. */
+
 @mixin callout-dir($dir) {
   div.callout[data-callout*="#{$dir}-all"],
   div.callout[data-callout-metadata*="#{$dir}-all"],
@@ -39,6 +42,9 @@
 /*! obsi-snip-coll end */
 
 /*! obsi-snip-coll start: text-transform */
+
+/*! @description: Set text transform options within callout title, content or both. */
+
 @mixin callout-text-transform($transform) {
   div.callout[data-callout*="#{$transform}-all"],
   div.callout[data-callout-metadata*="#{$transform}-all"],
@@ -92,6 +98,9 @@
 /*! obsi-snip-coll end */
 
 /*! obsi-snip-coll start: tilt */
+
+/*! @description: Tilt the callout title, content, or both. */
+
 $tilt-all-sel: 'div.callout[data-callout*="tilt-all"], div.callout[data-callout-metadata*="tilt-all"], ';
 
 #{$tilt-all-sel},
@@ -113,6 +122,9 @@ div.callout[data-callout-metadata*="tilt-content"] {
 /*! obsi-snip-coll end */
 
 /*! obsi-snip-coll start: font-style */
+
+/*! @description: Set the font style of the callout title, content or both. */
+
 @mixin callout-font-style($style) {
   div.callout[data-callout*="#{$style}-all"],
   div.callout[data-callout-metadata*="#{$style}-all"],
@@ -139,6 +151,9 @@ div.callout[data-callout-metadata*="tilt-content"] {
 /*! obsi-snip-coll end */
 
 /*! obsi-snip-coll start: text-decoration */
+
+/*! @description: Sets the text decoration of callout title, content or both. */
+
 @mixin callout-text-decor($callout-name) {
   div.callout[data-callout*="#{$callout-name}-all"],
   div.callout[data-callout-metadata*="#{$callout-name}-all"],
@@ -169,6 +184,9 @@ div.callout[data-callout-metadata*="tilt-content"] {
 /*! obsi-snip-coll end */
 
 /*! obsi-snip-coll start: heading-title */
+
+/*! @description: Sets the callout title to inherit the target heading's styles in the theme. */
+
 @mixin callout-title-heading($heading_no) {
   div.callout[data-callout*="#{$heading_no}-title"],
   div.callout[data-callout-metadata*="#{$heading_no}-title"] {
@@ -193,6 +211,9 @@ div.callout[data-callout-metadata*="tilt-content"] {
 /*! obsi-snip-coll end */
 
 /*! obsi-snip-coll start: font-weight */
+
+/*! @description: Sets the specified font weight as the default for callout title, content or both. */
+
 @mixin callout-text-font-weight($font-weight) {
   div.callout[data-callout*="w-#{$font-weight}-all"],
   div.callout[data-callout-metadata*="w-#{$font-weight}-all"],
@@ -229,6 +250,9 @@ div.callout[data-callout-metadata*="tilt-content"] {
 /*! obsi-snip-coll end */
 
 /*! obsi-snip-coll start: set-font */
+
+/*! @description: Set the target font in callout title, content or both. */
+
 @mixin font-toggler($font-type) {
   div.callout[data-callout*="font-#{$font-type}-all"],
   div.callout[data-callout-metadata*="font-#{$font-type}-all"],
@@ -256,6 +280,9 @@ div.callout[data-callout-metadata*="tilt-content"] {
 /*! obsi-snip-coll end */
 
 /*! obsi-snip-coll start: font-size-callout */
+
+/*! @description: Set the font size based on UI font size for callout title, content or both. */
+
 @mixin font-size-wrapper($size) {
   .callout[data-callout*="title-#{$size}"],
   .callout[data-callout-metadata*="title-#{$size}"],
