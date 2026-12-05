@@ -1,4 +1,6 @@
 /*! obsi-snip-coll start: centre-image */
+/*! @description: Makes images in callouts horizontally centred. */
+
 div.callout[data-callout*="center-img"],
 div.callout[data-callout-metadata*="center-img"] {
   background-color: transparent;
