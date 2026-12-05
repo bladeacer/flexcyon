@@ -1,5 +1,7 @@
 // Credits: @OWA/bennyyip on the Obisidian Members' Group Discord for the tategaki snippet
 
+@use "sass:math";
+
 .app-container .view-content:has(.tategaki) .markdown-preview-section {
   max-inline-size: 95%;
   min-block-size: 0 !important;
@@ -56,22 +58,25 @@
   --file-line-width: 100vw;
 }
 
-@mixin file-w-cls($percent) {
-  .file-w-#{$percent}vw {
-    --file-line-width: #{$percent}vw;
+@mixin file-width-classes($start: 25, $end: 100, $step: 5) {
+  @for $i from 0 through math.div($end - $start, $step) {
+    $value: $start + $i * $step;
+
+    @each $suffix, $unit in (pct: "%", vw: "vw") {
+      @if $suffix == pct {
+        .file-w-#{$value}\% {
+          --file-line-width: #{$value}#{$unit};
+        }
+      } @else {
+        .file-w-#{$value}#{$suffix} {
+          --file-line-width: #{$value}#{$unit};
+        }
+      }
+    }
   }
 }
 
-@include file-w-cls(50);
-@include file-w-cls(55);
-@include file-w-cls(60);
-@include file-w-cls(65);
-@include file-w-cls(70);
-@include file-w-cls(75);
-@include file-w-cls(80);
-@include file-w-cls(85);
-@include file-w-cls(90);
-@include file-w-cls(95);
+@include file-width-classes();
 
 .no-view-header {
   .view-header {
