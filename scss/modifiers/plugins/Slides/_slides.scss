@@ -11,10 +11,6 @@ body {
   --r-heading-color: var(--text-normal);
   --r-heading-margin: 16px 0px;
   --r-link-color: var(--color-accent-2);
-  --r-heading1-size: var(--h1-size);
-  --r-heading2-size: var(--h2-size);
-  --r-heading3-size: var(--h3-size);
-  --r-heading4-size: var(--h4-size);
 }
 
 .reveal .controls button {
@@ -97,5 +93,18 @@ body {
 }
 
 @include slides-number-wrapper(1, 99);
+
+@mixin slides-heading-patch($start, $end) {
+  @for $i from $start through $end {
+    .reveal h#{$i} {
+      color: var(--h#{$i}-color);
+      font-weight: var(--h#{$i}-weight);
+      --r-heading#{$i}-size: var(--h#{$i}-size);
+      line-height: var(--h#{$i}-line-height);
+    }
+  }
+}
+
+@include slides-heading-patch(1, 6);
 
 /*! obsi-snip-coll end */
