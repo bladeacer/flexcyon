@@ -1,10 +1,5 @@
 body {
   --status-bar-font-size: 13.7533px;
-  --flexcyon-vim-insert-text: "INSERT";
-  --flexcyon-vim-normal-text: "NORMAL";
-  --flexcyon-vim-command-text: "COMMAND";
-  --flexcyon-vim-bottom-positioning: -4px;
-  --flexcyon-vim-left-positioning: 6px;
   --flexcyon-status-hide-trigger-translation: 50px;
   --flexcyon-status-hide-until-hover-text: "Show status";
   --flexcyon-status-hide-until-hover-translation: 80vw;
@@ -19,6 +14,10 @@ body {
   div:has(.cm-vim-panel) + .status-bar {
     margin-block-end: 32px;
   }
+}
+
+.status-bar {
+  margin-inline-end: var(--vim-status-offset);
 }
 
 body.flexcyon-status-text-enable-color {
@@ -84,6 +83,7 @@ body.flexcyon-status-text-mode {
   border-radius: inherit;
   transition: transform var(--flexcyon-status-hide-hover-duration)
     var(--flexcyon-status-hide-hover-function);
+  margin-inline-end: -14px
 }
 
 body:is(.flexcyon-status-hide-until-hover, .flexcyon-status-hide-until-hold):is(
@@ -124,6 +124,18 @@ body:is(
   }
 }
 
+%transform-hover-unset {
+  transform: unset;
+  transition: transform var(--flexcyon-status-hide-hover-duration)
+  var(--flexcyon-status-hide-hover-function);
+}
+
+%transform-hover-translate {
+  transform: translateY(var(--flexcyon-status-hide-trigger-translation));
+  transition: transform var(--flexcyon-status-hide-hover-duration)
+  var(--flexcyon-status-hide-hover-function);
+}
+
 body:is(
     .flexcyon-status-hide-until-hover,
     .flexcyon-status-hide-until-hold
@@ -141,29 +153,21 @@ body:is(
 body.flexcyon-flex-max-mode .status-bar,
 body.flexcyon-status-hide-until-hover .status-bar {
   &:hover::before {
-    transform: translateY(var(--flexcyon-status-hide-trigger-translation));
-    transition: transform var(--flexcyon-status-hide-hover-duration)
-      var(--flexcyon-status-hide-hover-function);
+    @extend %transform-hover-translate;
   }
 
   &:hover {
-    transform: unset;
-    transition: transform var(--flexcyon-status-hide-hover-duration)
-      var(--flexcyon-status-hide-hover-function);
+    @extend %transform-hover-unset;
   }
 }
 
 body.flexcyon-status-hide-until-hold .status-bar {
   &:active::before {
-    transform: translateY(var(--flexcyon-status-hide-trigger-translation));
-    transition: transform var(--flexcyon-status-hide-hover-duration)
-      var(--flexcyon-status-hide-hover-function);
+    @extend %transform-hover-translate;
   }
 
   &:active {
-    transform: unset;
-    transition: transform var(--flexcyon-status-hide-hover-duration)
-      var(--flexcyon-status-hide-hover-function);
+    @extend %transform-hover-unset;
   }
 }
 

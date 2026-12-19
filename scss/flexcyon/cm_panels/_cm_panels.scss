@@ -1,10 +1,33 @@
 body {
   --cm-panel-bg: var(--color-base-00);
   --cm-font-size: calc(var(--font-ui-small) + 0.809px);
+  --flexcyon-vim-insert-text: "INSERT";
+  --flexcyon-vim-normal-text: "NORMAL";
+  --flexcyon-vim-command-text: "COMMAND";
+  --flexcyon-vim-bottom-positioning: -4px;
+  --flexcyon-vim-left-positioning: 6px;
 }
+
+// better design, make mode indicator feel part of status bar
+
+// ::before the first occurrence of .status-bar-item
 
 $cm-sel: ".workspace-leaf.mod-active .workspace-leaf-content[data-type='markdown']";
 $cm-sizer-suf: ".cm-sizer:has(+ .cm-vimCursorLayer)::before";
+
+@mixin vim-text-style() {
+  display: var(--vim-indicator-display);
+  position: fixed;
+  inset-block-end: var(--flexcyon-vim-bottom-positioning);
+  inset-inline-start: var(--flexcyon-vim-left-positioning);
+  z-index: 2;
+  block-size: 32px;
+  padding: 0 8px;
+  font-family: var(--font-interface);
+  font-size: var(--cm-font-size);
+  color: var(--text-muted);
+  background-color: var(--cm-panel-bg);
+}
 
 body.flexcyon-flex-max-mode,
 body.flexcyon-vim-mode-text-enable {
@@ -16,37 +39,22 @@ body.flexcyon-vim-mode-text-enable {
 
     .cm-editor > .cm-scroller {
       &:not(.cm-vimMode) #{$cm-sizer-suf} {
-        position: fixed;
-        inset-block-end: var(--flexcyon-vim-bottom-positioning);
-        inset-inline-start: var(--flexcyon-vim-left-positioning);
-        z-index: 2;
-        block-size: 32px;
-        padding: 0 8px;
-        font-family: var(--font-interface);
-        font-size: var(--cm-font-size);
-        color: var(--text-muted);
+        @include vim-text-style;
+
         content: var(--flexcyon-vim-insert-text);
-        background-color: var(--cm-panel-bg);
       }
 
       &.cm-vimMode:not(:has(+ .cm-panels)) #{$cm-sizer-suf} {
-        position: fixed;
-        inset-block-end: var(--flexcyon-vim-bottom-positioning);
-        inset-inline-start: var(--flexcyon-vim-left-positioning);
-        z-index: 2;
-        block-size: 32px;
-        padding: 0 8px;
-        font-family: var(--font-interface);
-        font-size: var(--cm-font-size);
-        color: var(--text-muted);
+        @include vim-text-style;
+
         content: var(--flexcyon-vim-normal-text);
-        background-color: var(--cm-panel-bg);
       }
 
       & + .cm-panels .cm-panel div {
         color: var(--text-muted);
 
         div:not(.cm-vim-message)::before {
+          display: var(--vim-indicator-display);
           inset-block-end: var(--flexcyon-vim-bottom-positioning);
           padding-inline-end: 4px;
           font-family: var(--font-interface);
@@ -59,13 +67,12 @@ body.flexcyon-vim-mode-text-enable {
 
   .cm-panels {
     .cm-panel {
+      margin-inline-end: 4px;
       padding-block-start: 4px;
       font-weight: 500;
-      background-color: var(--color-base-00);
 
       div div:not(.cm-vim-message) span:first-child {
         inset-block-end: var(--flexcyon-vim-bottom-positioning);
-        inset-inline-start: 48px;
       }
     }
 
@@ -110,24 +117,26 @@ body.flexcyon-vim-mode-text-enable.flexcyon-status-text-enable-color {
   }
 }
 
+@mixin vim-mobile-text-style() {
+  position: fixed;
+  inset-block-end: var(--flexcyon-vim-bottom-positioning);
+  inset-inline-start: var(--flexcyon-vim-left-positioning);
+  block-size: 32px;
+  padding-inline-start: 4px;
+}
+
 body.is-mobile.flexcyon-vim-mode-text-enable {
   .cm-editor > .cm-scroller {
     &:not(.cm-vimMode) .cm-sizer:has(+ div + div + .cm-vimCursorLayer)::before {
-      position: fixed;
-      inset-block-end: var(--flexcyon-vim-bottom-positioning);
-      inset-inline-start: var(--flexcyon-vim-left-positioning);
-      block-size: 32px;
-      padding-inline-start: 4px;
+      @include vim-mobile-text-style;
+
       content: var(--flexcyon-vim-insert-text);
     }
 
     &.cm-vimMode:not(:has(+ .cm-panels))
       .cm-sizer:has(+ div + div + .cm-vimCursorLayer)::before {
-      position: fixed;
-      inset-block-end: var(--flexcyon-vim-bottom-positioning);
-      inset-inline-start: var(--flexcyon-vim-left-positioning);
-      block-size: 32px;
-      padding-inline-start: 4px;
+      @include vim-mobile-text-style;
+
       content: var(--flexcyon-vim-normal-text);
     }
   }
@@ -145,23 +154,26 @@ body.flexcyon-status-style-angled {
   }
 }
 
+@mixin vim-card-style() {
+  margin: 0 8px;
+  border: 2px solid var(--color-base-20);
+  border-radius: var(--flexcyon-callout-radix);
+}
+
 body.flexcyon-status-style-card {
   .cm-editor > .cm-scroller {
     &:not(.cm-vimMode) #{$cm-sizer-suf},
     &.cm-vimMode:not(:has(+ .cm-panels)) #{$cm-sizer-suf} {
-      margin: 0 8px;
+      @include vim-card-style;
+
       line-height: 32px;
-      border: 2px solid var(--color-base-20);
-      border-radius: var(--flexcyon-callout-radix);
     }
   }
 
   .markdown-source-view.mod-cm6
     .cm-panels.cm-panels-bottom
     .cm-panel.cm-vim-panel {
-    margin: 0 8px;
-    border: 2px solid var(--color-base-20);
-    border-radius: var(--flexcyon-callout-radix);
+    @include vim-card-style;
   }
 
   div:has(.cm-vim-panel) + .status-bar {

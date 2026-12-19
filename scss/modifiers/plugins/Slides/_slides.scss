@@ -97,10 +97,11 @@ body {
 @mixin slides-heading-patch($start, $end) {
   @for $i from $start through $end {
     .reveal h#{$i} {
-      color: var(--h#{$i}-color);
       font-weight: var(--h#{$i}-weight);
-      --r-heading#{$i}-size: var(--h#{$i}-size);
       line-height: var(--h#{$i}-line-height);
+      color: var(--h#{$i}-color);
+
+      --r-heading#{$i}-size: var(--h#{$i}-size);
     }
   }
 }

@@ -210,6 +210,7 @@ body {
 /*! obsi-snip-coll end */
 
 /*! obsi-snip-coll start: circle-background */
+
 /*! @description: Set a circle background in your callouts or as a cssclass. */
 
 @include apply-bg-pattern("circle") using ($color) {
@@ -219,6 +220,7 @@ body {
 /*! obsi-snip-coll end */
 
 /*! obsi-snip-coll start: chess-background */
+
 /*! @description: Sets a chess/checkerboard pattern background in callout or notes via cssclass. */
 
 @include apply-bg-pattern("chess") using ($color) {

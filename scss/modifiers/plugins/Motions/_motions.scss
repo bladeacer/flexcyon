@@ -1,0 +1,39 @@
+.ͼ2 .cm-searchMatch {
+  background-color: var(--text-highlight-bg);
+}
+
+.vim-motions-mode {
+  font-size: var(--status-bar-font-size);
+  font-weight: unset;
+}
+
+body:has(.plugin-vim-motions) {
+  --vim-indicator-display: none; 
+  --vim-status-offset: 28px;
+}
+
+/* Reset base .vim-motions-powerline properties */
+.vim-motions-powerline {
+  padding: unset;
+  margin-top: unset;
+  margin-bottom: unset;
+  // margin-left: unset;
+  line-height: unset;
+  color: unset;
+  background-color: unset;
+}
+
+.vim-motions-powerline[data-vim-mode] {
+  color: var(--text-muted);
+
+  &::after {
+    content: none;
+    display: unset;
+    position: unset;
+    left: unset;
+    border-style: unset;
+    border-width: unset;
+    border-color: unset;
+    background-color: unset;
+  }
+}
