@@ -8,15 +8,15 @@
 }
 
 body:has(.plugin-vim-motions) {
-  --vim-indicator-display: none; 
+  --vim-indicator-display: none;
   --vim-status-offset: 28px;
 }
 
 /* Reset base .vim-motions-powerline properties */
 .vim-motions-powerline {
   padding: unset;
-  margin-top: unset;
-  margin-bottom: unset;
+  margin-block: unset;
+
   // margin-left: unset;
   line-height: unset;
   color: unset;
@@ -27,13 +27,13 @@ body:has(.plugin-vim-motions) {
   color: var(--text-muted);
 
   &::after {
-    content: none;
-    display: unset;
     position: unset;
-    left: unset;
+    inset-inline-start: unset;
+    display: unset;
+    content: none;
+    background-color: unset;
+    border-color: unset;
     border-style: unset;
     border-width: unset;
-    border-color: unset;
-    background-color: unset;
   }
 }

@@ -76,6 +76,7 @@ body.flexcyon-status-text-mode {
   z-index: 2;
   inline-size: max-content;
   padding: 8px 10px;
+  margin-inline-end: -12px;
   font-size: var(--status-bar-font-size);
   user-select: none;
   content: var(--flexcyon-status-hide-until-hover-text);
@@ -83,7 +84,6 @@ body.flexcyon-status-text-mode {
   border-radius: inherit;
   transition: transform var(--flexcyon-status-hide-hover-duration)
     var(--flexcyon-status-hide-hover-function);
-  margin-inline-end: -14px
 }
 
 body:is(.flexcyon-status-hide-until-hover, .flexcyon-status-hide-until-hold):is(
@@ -127,13 +127,13 @@ body:is(
 %transform-hover-unset {
   transform: unset;
   transition: transform var(--flexcyon-status-hide-hover-duration)
-  var(--flexcyon-status-hide-hover-function);
+    var(--flexcyon-status-hide-hover-function);
 }
 
 %transform-hover-translate {
   transform: translateY(var(--flexcyon-status-hide-trigger-translation));
   transition: transform var(--flexcyon-status-hide-hover-duration)
-  var(--flexcyon-status-hide-hover-function);
+    var(--flexcyon-status-hide-hover-function);
 }
 
 body:is(

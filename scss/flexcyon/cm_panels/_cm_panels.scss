@@ -16,11 +16,11 @@ $cm-sel: ".workspace-leaf.mod-active .workspace-leaf-content[data-type='markdown
 $cm-sizer-suf: ".cm-sizer:has(+ .cm-vimCursorLayer)::before";
 
 @mixin vim-text-style() {
-  display: var(--vim-indicator-display);
   position: fixed;
   inset-block-end: var(--flexcyon-vim-bottom-positioning);
   inset-inline-start: var(--flexcyon-vim-left-positioning);
   z-index: 2;
+  display: var(--vim-indicator-display);
   block-size: 32px;
   padding: 0 8px;
   font-family: var(--font-interface);
@@ -54,8 +54,8 @@ body.flexcyon-vim-mode-text-enable {
         color: var(--text-muted);
 
         div:not(.cm-vim-message)::before {
-          display: var(--vim-indicator-display);
           inset-block-end: var(--flexcyon-vim-bottom-positioning);
+          display: var(--vim-indicator-display);
           padding-inline-end: 4px;
           font-family: var(--font-interface);
           font-size: var(--cm-font-size);
@@ -67,8 +67,8 @@ body.flexcyon-vim-mode-text-enable {
 
   .cm-panels {
     .cm-panel {
-      margin-inline-end: 4px;
       padding-block-start: 4px;
+      margin-inline-end: 4px;
       font-weight: 500;
 
       div div:not(.cm-vim-message) span:first-child {
