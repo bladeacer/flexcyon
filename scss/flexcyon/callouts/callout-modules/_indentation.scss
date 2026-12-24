@@ -1,0 +1,17 @@
+// shim because 1.16 introduced this
+body {
+  --flexcyon-callout-title-indent: 0px;
+  --flexcyon-callout-content-indent: 0px;
+
+  .callout {
+    .callout-title {
+      text-indent: var(--flexcyon-callout-title-indent);
+    }
+
+    .callout-content {
+      --callout-content-indent: 0px;
+
+      text-indent: var(--flexcyon-callout-content-indent);
+    }
+  }
+}
