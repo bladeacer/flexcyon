@@ -341,7 +341,6 @@ $animation-map: (
   .prompt {
     animation: $anim-type var(--flexcyon-anim-duration)
       var(--flexcyon-anim-easing);
-    will-change: transform, opacity, filter, box-shadow;
   }
 }
 
@@ -355,7 +354,6 @@ $animation-map: (
   .workspace-leaf.mod-active .view-content {
     animation: $anim-type var(--flexcyon-anim-duration)
       var(--flexcyon-anim-easing);
-    will-change: transform, opacity, filter, box-shadow;
   }
 }
 
@@ -374,7 +372,6 @@ $animation-map: (
       animation: $animation-name
         var(--flexcyon-anim-duration)
         var(--flexcyon-anim-easing);
-      will-change: transform, opacity, filter, box-shadow;
     }
   }
 }
