@@ -107,7 +107,7 @@ body.flexcyon-style-settings-dim-collapsed-headings {
   }
 }
 
-@mixin no-selector-dim($selector, $setting-name) {
+@mixin no-selector-dim($selector, $setting-name, $mode: enabled) {
   .style-settings-container .setting-item[data-id="#{$selector}"] {
     cursor: not-allowed;
     opacity: var(--dimmed);
@@ -117,22 +117,11 @@ body.flexcyon-style-settings-dim-collapsed-headings {
     }
 
     &::before {
-      content: "This setting requires #{$setting-name} to be enabled first.";
-    }
-  }
-}
-
-@mixin no-selector-dim-alt($selector, $setting-name) {
-  .style-settings-container .setting-item[data-id="#{$selector}"] {
-    cursor: not-allowed;
-    opacity: var(--dimmed);
-
-    .setting-item-control {
-      pointer-events: none;
-    }
-
-    &::before {
-      content: "This setting requires #{$setting-name} to be disabled first.";
+      @if $mode == enabled {
+        content: "This setting requires #{$setting-name} to be enabled first.";
+      } @else {
+        content: "This setting requires #{$setting-name} to be disabled first.";
+      }
     }
   }
 }
@@ -182,9 +171,13 @@ body:not(.flexcyon-editor-writing) {
 $setting-name-6: "'Do not display inline title'";
 
 body.flexcyon-no-inline-title {
-  @include no-selector-dim-alt("inline-title-size", $setting-name-6);
-  @include no-selector-dim-alt("inline-title-weight", $setting-name-6);
-  @include no-selector-dim-alt("inline-title-line-height", $setting-name-6);
+  @include no-selector-dim("inline-title-size", $setting-name-6, disabled);
+  @include no-selector-dim("inline-title-weight", $setting-name-6, disabled);
+  @include no-selector-dim(
+    "inline-title-line-height",
+    $setting-name-6,
+    disabled
+  );
 }
 
 $setting-name-7: "'Enable dimmed file extensions in file explorer'";
