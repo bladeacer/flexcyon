@@ -1,3 +1,5 @@
+@use "sass:list";
+
 $gutter-sel: ".workspace-leaf.mod-active .workspace-leaf-content[data-type='markdown']";
 
 body {
@@ -33,23 +35,36 @@ body:not(.is-mobile) {
   }
 }
 
+$rel-nums-max-lines: 10;
+
+@function gutter-abv-chain($line-no) {
+  $chain: "+";
+
+  @if $line-no > 1 {
+    @for $j from 2 through $line-no {
+      $chain: $chain + "* +";
+    }
+  }
+
+  @return $chain;
+}
+
+@function gutter-bel-chain($count) {
+  $chain: "";
+
+  @for $j from 1 through $count {
+    $chain: $chain + " + *";
+  }
+
+  @return $chain;
+}
+
 @mixin hide-preceding-lines($lines-to-hide) {
   @for $i from 0 through ($lines-to-hide) {
-    $sibling-selector: "";
-    $sibling-selector-1: "+";
-
-    @for $j from 0 through $i {
-      $sibling-selector: $sibling-selector + " + *";
-
-      @if $j > 1 {
-        $sibling-selector-1: $sibling-selector-1 + "* +";
-      }
-    }
-
     #{$gutter-sel} {
       .cm-lineNumbers {
-        & > .cm-active #{$sibling-selector},
-        & > .cm-gutterElement:has(#{$sibling-selector-1} .cm-active) {
+        & > .cm-active #{gutter-bel-chain($i + 1)},
+        & > .cm-gutterElement:has(#{gutter-abv-chain($i)} .cm-active) {
           font-size: 0;
         }
       }
@@ -64,15 +79,10 @@ body:not(.is-mobile) {
 }
 
 @mixin write-relative-lines($lines-to-hide) {
-  $sibling-selector: "";
-  $sibling-selector-1: "+";
-
   @for $j from 0 through ($lines-to-hide) {
-    $sibling-selector: $sibling-selector + " + *";
-
     @if $j != $lines-to-hide {
       #{$gutter-sel} {
-        .cm-lineNumbers > .cm-active #{$sibling-selector}::before {
+        .cm-lineNumbers > .cm-active #{gutter-bel-chain($j + 1)}::before {
           --flexcyon-rel-bel-#{$j + 1}: "#{$j + 1}";
 
           content: var(--flexcyon-rel-bel-#{$j + 1});
@@ -80,13 +90,9 @@ body:not(.is-mobile) {
       }
     }
 
-    @if $j > 1 {
-      $sibling-selector-1: $sibling-selector-1 + "* +";
-    }
-
     #{$gutter-sel} {
       .cm-lineNumbers
-        > .cm-gutterElement:has(#{$sibling-selector-1} .cm-active)::before {
+        > .cm-gutterElement:has(#{gutter-abv-chain($j)} .cm-active)::before {
         --flexcyon-rel-abv-#{$j}: "#{$j}";
 
         content: var(--flexcyon-rel-abv-#{$j});
@@ -96,17 +102,11 @@ body:not(.is-mobile) {
 }
 
 @mixin target-relative-line-abv($line-no, $content, $mod-font-size: 0) {
-  $sibling-selector: "+";
-
-  @for $j from 0 through $line-no {
-    @if $j > 1 {
-      $sibling-selector: $sibling-selector + "* +";
-    }
-  }
-
   #{$gutter-sel} {
     .cm-lineNumbers
-      > .cm-gutterElement:has(#{$sibling-selector} .cm-active)::before {
+      > .cm-gutterElement:has(
+        #{gutter-abv-chain($line-no)} .cm-active
+      )::before {
       --flexcyon-rel-abv-#{$line-no}: "#{$content}";
     }
   }
@@ -114,7 +114,9 @@ body:not(.is-mobile) {
   @if $mod-font-size != 0 {
     #{$gutter-sel} {
       .cm-lineNumbers
-        > .cm-gutterElement:has(#{$sibling-selector} .cm-active)::before {
+        > .cm-gutterElement:has(
+          #{gutter-abv-chain($line-no)} .cm-active
+        )::before {
         font-size: #{$mod-font-size}rem;
       }
     }
@@ -122,21 +124,15 @@ body:not(.is-mobile) {
 }
 
 @mixin target-relative-line-bel($line-no, $content, $mod-font-size: 0) {
-  $sibling-selector: "";
-
-  @for $j from 1 through ($line-no) {
-    $sibling-selector: $sibling-selector + " + *";
-  }
-
   #{$gutter-sel} {
-    .cm-lineNumbers > .cm-active #{$sibling-selector}::before {
+    .cm-lineNumbers > .cm-active #{gutter-bel-chain($line-no)}::before {
       --flexcyon-rel-bel-#{$line-no}: "#{$content}";
     }
   }
 
   @if $mod-font-size != 0 {
     #{$gutter-sel} {
-      .cm-lineNumbers > .cm-active #{$sibling-selector}::before {
+      .cm-lineNumbers > .cm-active #{gutter-bel-chain($line-no)}::before {
         font-size: #{$mod-font-size}rem;
       }
     }
@@ -145,7 +141,7 @@ body:not(.is-mobile) {
 
 // Override line numbers where there are relative line numbers
 body.flexcyon-enable-rel-nums.flexcyon-no-num-with-relative:not(.is-mobile) {
-  @include hide-preceding-lines(10);
+  @include hide-preceding-lines($rel-nums-max-lines);
 }
 
 // Do not display other lines which are not relative line numbers
@@ -159,79 +155,85 @@ body.flexcyon-enable-rel-nums.flexcyon-relative-num-only:not(.is-mobile) {
 
 // Normal style relative line numbers
 body.flexcyon-enable-rel-nums:not(.is-mobile) {
-  @include write-relative-lines(10);
+  @include write-relative-lines($rel-nums-max-lines);
 }
+
+$greek-rel-nums: (
+  1: "\03B1" 0.925,
+  2: "\03B2" 0.925,
+  3: "\03B3" 0.925,
+  4: "\03B4" 0.925,
+  5: "\03B5" 0.925,
+  6: "\03B6" 0.925,
+  7: "\03B7" 0.925,
+  8: "\03B8" 0.925,
+  9: "\03B9" 0.95,
+  10: "\03BA" 0.95,
+);
+$roman-rel-nums: (
+  1: "I",
+  2: "II",
+  3: "III",
+  4: "IV",
+  5: "V",
+  6: "VI",
+  7: "VII",
+  8: "VIII",
+  9: "IX",
+  10: "X",
+);
+$chinese-rel-nums: (
+  1: "\4E00",
+  2: "\4E8C",
+  3: "\4E09",
+  4: "\56DB",
+  5: "\4E94",
+  6: "\516D",
+  7: "\4E03",
+  8: "\516B",
+  9: "\4E5D",
+  10: "\5341",
+);
 
 // Lower Greek letters
 body.flexcyon-enable-rel-nums.flexcyon-greek-rel-nums:not(.is-mobile) {
-  @include target-relative-line-abv(1, "\03B1", 0.925);
-  @include target-relative-line-abv(2, "\03B2", 0.925);
-  @include target-relative-line-abv(3, "\03B3", 0.925);
-  @include target-relative-line-abv(4, "\03B4", 0.925);
-  @include target-relative-line-abv(5, "\03B5", 0.925);
-  @include target-relative-line-abv(6, "\03B6", 0.925);
-  @include target-relative-line-abv(7, "\03B7", 0.925);
-  @include target-relative-line-abv(8, "\03B8", 0.925);
-  @include target-relative-line-abv(9, "\03B9", 0.95);
-  @include target-relative-line-abv(10, "\03BA", 0.95);
-  @include target-relative-line-bel(1, "\03B1", 0.925);
-  @include target-relative-line-bel(2, "\03B2", 0.925);
-  @include target-relative-line-bel(3, "\03B3", 0.925);
-  @include target-relative-line-bel(4, "\03B4", 0.925);
-  @include target-relative-line-bel(5, "\03B5", 0.925);
-  @include target-relative-line-bel(6, "\03B6", 0.925);
-  @include target-relative-line-bel(7, "\03B7", 0.925);
-  @include target-relative-line-bel(8, "\03B8", 0.925);
-  @include target-relative-line-bel(9, "\03B9", 0.95);
-  @include target-relative-line-bel(10, "\03BA", 0.95);
+  @each $line-no, $glyph-size in $greek-rel-nums {
+    @include target-relative-line-abv(
+      $line-no,
+      list.nth($glyph-size, 1),
+      list.nth($glyph-size, 2)
+    );
+  }
+
+  @each $line-no, $glyph-size in $greek-rel-nums {
+    @include target-relative-line-bel(
+      $line-no,
+      list.nth($glyph-size, 1),
+      list.nth($glyph-size, 2)
+    );
+  }
 }
 
 // Roman numerals
 body.flexcyon-enable-rel-nums.flexcyon-roman-rel-nums:not(.is-mobile) {
-  @include target-relative-line-abv(1, "I");
-  @include target-relative-line-abv(2, "II");
-  @include target-relative-line-abv(3, "III");
-  @include target-relative-line-abv(4, "IV");
-  @include target-relative-line-abv(5, "V");
-  @include target-relative-line-abv(6, "VI");
-  @include target-relative-line-abv(7, "VII");
-  @include target-relative-line-abv(8, "VIII");
-  @include target-relative-line-abv(9, "IX");
-  @include target-relative-line-abv(10, "X");
-  @include target-relative-line-bel(1, "I");
-  @include target-relative-line-bel(2, "II");
-  @include target-relative-line-bel(3, "III");
-  @include target-relative-line-bel(4, "IV");
-  @include target-relative-line-bel(5, "V");
-  @include target-relative-line-bel(6, "VI");
-  @include target-relative-line-bel(7, "VII");
-  @include target-relative-line-bel(8, "VIII");
-  @include target-relative-line-bel(9, "IX");
-  @include target-relative-line-bel(10, "X");
+  @each $line-no, $glyph in $roman-rel-nums {
+    @include target-relative-line-abv($line-no, $glyph);
+  }
+
+  @each $line-no, $glyph in $roman-rel-nums {
+    @include target-relative-line-bel($line-no, $glyph);
+  }
 }
 
 // Chinese numerals
 body.flexcyon-enable-rel-nums.flexcyon-chinese-rel-nums:not(.is-mobile) {
-  @include target-relative-line-abv(1, "\4E00");
-  @include target-relative-line-abv(2, "\4E8C");
-  @include target-relative-line-abv(3, "\4E09");
-  @include target-relative-line-abv(4, "\56DB");
-  @include target-relative-line-abv(5, "\4E94");
-  @include target-relative-line-abv(6, "\516D");
-  @include target-relative-line-abv(7, "\4E03");
-  @include target-relative-line-abv(8, "\516B");
-  @include target-relative-line-abv(9, "\4E5D");
-  @include target-relative-line-abv(10, "\5341");
-  @include target-relative-line-bel(1, "\4E00");
-  @include target-relative-line-bel(2, "\4E8C");
-  @include target-relative-line-bel(3, "\4E09");
-  @include target-relative-line-bel(4, "\56DB");
-  @include target-relative-line-bel(5, "\4E94");
-  @include target-relative-line-bel(6, "\516D");
-  @include target-relative-line-bel(7, "\4E03");
-  @include target-relative-line-bel(8, "\516B");
-  @include target-relative-line-bel(9, "\4E5D");
-  @include target-relative-line-bel(10, "\5341");
+  @each $line-no, $glyph in $chinese-rel-nums {
+    @include target-relative-line-abv($line-no, $glyph);
+  }
+
+  @each $line-no, $glyph in $chinese-rel-nums {
+    @include target-relative-line-bel($line-no, $glyph);
+  }
 }
 
 body.flexcyon-repl-active-line-num-str {
