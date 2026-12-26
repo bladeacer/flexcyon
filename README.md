@@ -89,6 +89,10 @@ Huge thanks to GitHub Pages for [hosting the documentation](https://flexcyon.git
 [Korean documentation can be found here.](https://flexcyon.github.io/docs-en/ko/)
 It is maintained by [@OneVth](https://github.com/OneVth).
 
+In-repo reference: [docs/has-inventory.md](docs/has-inventory.md) records every
+`:has()` selector in the scss sources with its purpose, and the performance
+notes behind the audited usages.
+
 ## Migrating to Style Settings to 2.0
 
 There has been a fair bit of structural changes to the theme's Style Settings.
