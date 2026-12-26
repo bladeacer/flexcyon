@@ -14,6 +14,44 @@ body {
   --tab-radius-active: 0px;
 }
 
+@mixin breadcrumb-stripes($with-after: false) {
+  :nth-of-type(5n + 1) {
+    background-color: var(--color-base-20);
+
+    @if $with-after {
+      &::after {
+        background-color: var(--color-base-25);
+      }
+    }
+  }
+
+  :nth-of-type(5n + 3) {
+    background-color: var(--color-base-25);
+
+    @if $with-after {
+      &::after {
+        background-color: var(--color-base-05);
+      }
+    }
+  }
+
+  :nth-of-type(5n) {
+    background-color: var(--color-base-05);
+
+    @if $with-after {
+      &::after {
+        background-color: var(--color-base-20);
+      }
+    }
+  }
+}
+
+@mixin tab-last-separator {
+  :has(+ :last-child)::after {
+    background-color: var(--color-base-05);
+  }
+}
+
 body.flexcyon-workspace-card-layout {
   .view-header-breadcrumb-separator {
     display: none;
@@ -31,21 +69,8 @@ body.flexcyon-workspace-card-layout {
   .view-header-title-parent {
     gap: 8px;
 
-    :nth-of-type(5n + 1) {
-      background-color: var(--color-base-20);
-    }
-
-    :nth-of-type(5n + 3) {
-      background-color: var(--color-base-25);
-    }
-
-    :nth-of-type(5n) {
-      background-color: var(--color-base-05);
-    }
-
-    :has(+ :last-child)::after {
-      background-color: var(--color-base-05);
-    }
+    @include breadcrumb-stripes;
+    @include tab-last-separator;
   }
 }
 
@@ -75,33 +100,8 @@ body.flexcyon-workspace-angled-layout {
 
 body.flexcyon-workspace-pl10k-layout {
   .view-header-title-parent {
-    :nth-of-type(5n + 1) {
-      background-color: var(--color-base-20);
-
-      &::after {
-        background-color: var(--color-base-25);
-      }
-    }
-
-    :nth-of-type(5n + 3) {
-      background-color: var(--color-base-25);
-
-      &::after {
-        background-color: var(--color-base-05);
-      }
-    }
-
-    :nth-of-type(5n) {
-      background-color: var(--color-base-05);
-
-      &::after {
-        background-color: var(--color-base-20);
-      }
-    }
-
-    :has(+ :last-child)::after {
-      background-color: var(--color-base-05);
-    }
+    @include breadcrumb-stripes($with-after: true);
+    @include tab-last-separator;
   }
 
   .view-header-title {
