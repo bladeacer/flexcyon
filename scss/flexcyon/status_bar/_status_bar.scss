@@ -124,18 +124,6 @@ body:is(
   }
 }
 
-%transform-hover-unset {
-  transform: unset;
-  transition: transform var(--flexcyon-status-hide-hover-duration)
-    var(--flexcyon-status-hide-hover-function);
-}
-
-%transform-hover-translate {
-  transform: translateY(var(--flexcyon-status-hide-trigger-translation));
-  transition: transform var(--flexcyon-status-hide-hover-duration)
-    var(--flexcyon-status-hide-hover-function);
-}
-
 body:is(
     .flexcyon-status-hide-until-hover,
     .flexcyon-status-hide-until-hold
@@ -148,6 +136,18 @@ body:is(
       calc(-1 * var(--flexcyon-status-hide-until-hover-translation))
     );
   }
+}
+
+%transform-hover-unset {
+  transform: unset;
+  transition: transform var(--flexcyon-status-hide-hover-duration)
+    var(--flexcyon-status-hide-hover-function);
+}
+
+%transform-hover-translate {
+  transform: translateY(var(--flexcyon-status-hide-trigger-translation));
+  transition: transform var(--flexcyon-status-hide-hover-duration)
+    var(--flexcyon-status-hide-hover-function);
 }
 
 body.flexcyon-flex-max-mode .status-bar,
